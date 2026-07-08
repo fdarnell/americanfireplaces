@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  /* Firelit palette — warm near-black world, ember & gold accents */
+  --color-bg0: #0e0b09;
+  --color-bg1: #151110;
+  --color-surface: #1d1815;
+  --color-surface2: #26201b;
+  --color-ink: #f6efe7;
+  --color-ink2: #c9bcad;
+  --color-ink3: #9c8f80;
+  --color-ember: #f0a34b;
+  --color-ember-deep: #d96c2c;
+  --color-flame: #e8501f;
+  --color-gold: #d9a05b;
+  --color-hairline: rgb(246 239 231 / 0.09);
+  --color-hairline-strong: rgb(246 239 231 / 0.16);
+
+  --font-display: var(--font-bodoni), "Didot", "Bodoni MT", Georgia, serif;
+  --font-body: var(--font-jost), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-breathe: breathe 5.5s ease-in-out infinite;
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-drip: drip 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - 2.25rem));
+    }
+  }
+  @keyframes drip {
+    to {
+      top: 110%;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg0);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(240 163 75 / 0.28);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Eyebrow label with gradient rule */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-ember);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 2.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-ember));
+  flex: none;
+}
+.eyebrow-center {
+  justify-content: center;
+}
+.eyebrow-center::after {
+  content: "";
+  width: 2.2rem;
+  height: 1px;
+  background: linear-gradient(270deg, transparent, var(--color-ember));
+  flex: none;
+}
+
+/* Serif italic accent inside display headings */
+.heading-display em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gold);
+}
+
+/* Drop cap for the story lede paragraph */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.14em;
+  color: var(--color-gold);
+}
+
+/* Scroll reveal (activated by <Reveal/>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Outlined serif step numerals */
+.step-numeral {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(240 163 75 / 0.5);
+}
+
+/* Film grain overlay for hero atmospherics */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0 0.34 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee,
+  .animate-breathe,
+  .animate-drip {
+    animation: none;
+  }
+}
